@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video Player</title>
+
+<link rel="stylesheet" href="https://cdn.fluidplayer.com/v3/current/fluidplayer.min.css">
+<script src="https://cdn.fluidplayer.com/v3/current/fluidplayer.min.js"></script>
+
+<style>
+body{
+  margin:0;
+  background:#000;
+  color:#fff;
+  font-family:Arial,Helvetica,sans-serif;
+}
+.container{
+  max-width:720px;
+  margin:auto;
+}
+.ad{
+  text-align:center;
+  margin:10px 0;
+}
+video{
+  width:100%;
+  max-height:90vh;
+  background:#000;
+}
+.msg{
+  text-align:center;
+  padding:40px;
+  color:#f00;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- ADSTERRA 320x50 -->
+  <div class="ad">
+    <!-- GANTI LINK ADSTERRA -->
+    <style type="text/css">
+  .mobileShow {display: none;}
+
+  /* Smartphone Portrait and Landscape */
+  @media only screen
+    and (min-device-width : 320px)
+    and (max-device-width : 480px){ 
+      .mobileShow {display: inline;}
+  }
+  .mobileHide { display: inline; }
+
+  /* Smartphone Portrait and Landscape */
+  @media only screen
+    and (min-device-width : 320px)
+    and (max-device-width : 480px){
+     .mobileHide { display: none;}
+  }
+</style>
+
+     <div class="mobileShow">
+<center><script>
+  atOptions = {
+    'key' : '1e913099272a86b149b6976bf29056c9',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script src="https://hedwigmonday.com/1e913099272a86b149b6976bf29056c9/invoke.js"></script></center></div>
+<div class="mobileHide"><center><script>
+  atOptions = {
+    'key' : '59d0d701e0b9375f89d36790661bc444',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script src="https://hedwigmonday.com/59d0d701e0b9375f89d36790661bc444/invoke.js"></script></center></div>
+  </div>
+
+  <!-- VIDEO -->
+  <video id="player" controls playsinline></video>
+
+</div>
+
+<script>
+(function(){
+  const p = new URLSearchParams(location.search);
+  const v = p.get('v');
+  const video = document.getElementById('player');
+
+  if(!v){
+    video.outerHTML =
+      '<div class="msg">Video tidak ditemukan</div>';
+    return;
+  }
+
+  video.src = 'https://cdn.slicedrive.com/' + v + '.mp4';
+
+  fluidPlayer('player',{
+    layoutControls:{
+      fillToContainer:true,
+      allowDownload:false,
+      playbackRateEnabled:true,
+      primaryColor:'#ff0000'
+    }
+  });
+
+  document.addEventListener('contextmenu',e=>e.preventDefault());
+})();
+</script>
+<!-- HISTATS (AMAN FB) -->
+<script type="text/javascript">
+var _Hasync= _Hasync|| [];
+_Hasync.push(['Histats.start', '1,4626219,4,0,0,0,00010000']);
+_Hasync.push(['Histats.fasi', '1']);
+_Hasync.push(['Histats.track_hits', '']);
+(function() {
+var hs = document.createElement('script');
+hs.type = 'text/javascript';
+hs.async = true;
+hs.src = '//s10.histats.com/js15_as.js';
+(document.body || document.head).appendChild(hs);
+})();
+</script>
+
+</body>
+</html>
